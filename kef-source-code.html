@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KEF Impact Hub - Empowering Kenyan Students</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1rem 0;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #2c3e50;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo::before {
+            content: "🎯";
+            font-size: 2rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #2c3e50;
+            font-weight: 500;
+            transition: color 0.3s;
+            cursor: pointer;
+        }
+
+        .nav-links a:hover {
+            color: #667eea;
+        }
+
+        .hero {
+            padding: 4rem 0;
+            text-align: center;
+            color: white;
+            background: linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3));
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            animation: fadeInUp 1s ease-out 0.2s both;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: fadeInUp 1s ease-out 0.4s both;
+        }
+
+        .btn {
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.6);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: 2px solid white;
+            backdrop-filter: blur(10px);
+        }
+
+        .btn-secondary:hover {
+            background: white;
+            color: #667eea;
+            transform: translateY(-2px);
+        }
+
+        .section {
+            padding: 4rem 0;
+            background: white;
+            margin: 2rem 0;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .section h2 {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            color: #2c3e50;
+            position: relative;
+        }
+
+        .section h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            border-radius: 2px;
+        }
+
+        .programs {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .program-card {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            transition: transform 0.3s;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .program-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .program-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .stories-container {
+            display: grid;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .story-card {
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            padding: 2rem;
+            border-radius: 15px;
+            border-left: 5px solid #667eea;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .story-author {
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 0.5rem;
+        }
+
+        .story-year {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(5px);
+        }
+
+        .modal-content {
+            background-color: white;
+            margin: 5% auto;
+            padding: 2rem;
+            border-radius: 20px;
+            width: 90%;
+            max-width: 600px;
+            position: relative;
+            animation: modalSlideIn 0.3s ease-out;
+        }
+
+        .close {
+            position: absolute;
+            right: 1rem;
+            top: 1rem;
+            font-size: 2rem;
+            cursor: pointer;
+            color: #666;
+        }
+
+        .close:hover {
+            color: #333;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid #e1e8ed;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .donation-amounts {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .amount-btn {
+            padding: 1rem;
+            border: 2px solid #667eea;
+            background: white;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 600;
+        }
+
+        .amount-btn:hover,
+        .amount-btn.active {
+            background: #667eea;
+            color: white;
+        }
+
+        .impact-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .stat-card {
+            text-align: center;
+            padding: 2rem;
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: bold;
+            color: #2c3e50;
+            display: block;
+        }
+
+        .stat-label {
+            font-size: 1.1rem;
+            color: #666;
+            margin-top: 0.5rem;
+        }
+
+        footer {
+            background: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+            margin-top: 2rem;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes modalSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <div class="logo">KEF Impact Hub</div>
+            <ul class="nav-links">
+                <li><a onclick="scrollToSection('about')">About</a></li>
+                <li><a onclick="scrollToSection('programs')">Programs</a></li>
+                <li><a onclick="scrollToSection('stories')">Stories</a></li>
+                <li><a onclick="scrollToSection('impact')">Impact</a></li>
+                <li><a onclick="openModal('donateModal')">Donate</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="container">
+                <h1>Empowering Kenyan Students</h1>
+                <p>Kenya Education Fund provides scholarships and workshops to empower needy students across Kenya, creating opportunities for a brighter future through quality education.</p>
+                <div class="cta-buttons">
+                    <button class="btn btn-primary" onclick="openModal('donateModal')">Support a Student</button>
+                    <button class="btn btn-secondary" onclick="openModal('storyModal')">Share Your Story</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="about" class="section">
+            <div class="container">
+                <h2>About Kenya Education Fund</h2>
+                <p style="text-align: center; font-size: 1.2rem; max-width: 800px; margin: 0 auto; color: #666;">
+                    Kenya Education Fund is a non-profit organization dedicated to breaking the cycle of poverty through education. We provide comprehensive support to bright, needy students throughout their secondary education journey, from Form One to Form Four, ensuring they have the resources and guidance needed to succeed.
+                </p>
+            </div>
+        </section>
+
+        <section id="programs" class="section">
+            <div class="container">
+                <h2>Our Programs</h2>
+                <div class="programs">
+                    <div class="program-card">
+                        <div class="program-icon">🎓</div>
+                        <h3>High School Scholarships</h3>
+                        <p>Full scholarships covering tuition, boarding, uniforms, and learning materials for students from Form 1 to Form 4, ensuring complete educational support.</p>
+                    </div>
+                    <div class="program-card">
+                        <div class="program-icon">📖</div>
+                        <h3>Academic Workshops</h3>
+                        <p>Specialized academic support sessions to help students excel in their studies, including subject-specific tutoring and exam preparation.</p>
+                    </div>
+                    <div class="program-card">
+                        <div class="program-icon">🌟</div>
+                        <h3>Self-Awareness Programs</h3>
+                        <p>Personal development workshops focusing on leadership skills, career guidance, and building confidence for future success.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="impact" class="section">
+            <div class="container">
+                <h2>Our Impact</h2>
+                <div class="impact-stats">
+                    <div class="stat-card">
+                        <span class="stat-number" id="studentsSupported">500+</span>
+                        <div class="stat-label">Students Supported</div>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-number" id="graduationRate">95%</span>
+                        <div class="stat-label">Graduation Rate</div>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-number" id="universitiesJoined">300+</span>
+                        <div class="stat-label">Joined Universities</div>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-number" id="workshopsConducted">150+</span>
+                        <div class="stat-label">Workshops Conducted</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="stories" class="section">
+            <div class="container">
+                <h2>Alumni Stories</h2>
+                <div class="stories-container" id="storiesContainer">
+                    <div class="story-card">
+                        <div class="story-author">Sarah Wanjiku</div>
+                        <div class="story-year">KEF Scholar 2018-2021 • Now studying Medicine at University of Nairobi</div>
+                        <p>"KEF didn't just pay for my education - they believed in me when I couldn't believe in myself. The self-awareness workshops taught me leadership skills that I use every day. Today, I'm studying medicine and dream of returning to serve my community as a doctor."</p>
+                    </div>
+                    <div class="story-card">
+                        <div class="story-author">David Kiprop</div>
+                        <div class="story-year">KEF Scholar 2017-2020 • Software Engineer at Safaricom</div>
+                        <p>"Coming from a single-parent household, I never thought university was possible. KEF's scholarship program not only covered my secondary education but their career guidance helped me discover my passion for technology. I'm now giving back by mentoring current KEF students."</p>
+                    </div>
+                </div>
+                <div style="text-align: center; margin-top: 2rem;">
+                    <button class="btn btn-primary" onclick="openModal('storyModal')">Share Your KEF Story</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Donation Modal -->
+    <div id="donateModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('donateModal')">&times;</span>
+            <h2 style="margin-bottom: 2rem; text-align: center;">Support a Student's Education</h2>
+            <form id="donationForm">
+                <div class="form-group">
+                    <label>Select Amount (USD)</label>
+                    <div class="donation-amounts">
+                        <button type="button" class="amount-btn" data-amount="25">$25</button>
+                        <button type="button" class="amount-btn" data-amount="50">$50</button>
+                        <button type="button" class="amount-btn" data-amount="100">$100</button>
+                        <button type="button" class="amount-btn" data-amount="250">$250</button>
+                        <button type="button" class="amount-btn" data-amount="500">$500</button>
+                        <button type="button" class="amount-btn" data-amount="other">Other</button>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="customAmount">Custom Amount ($)</label>
+                    <input type="number" id="customAmount" placeholder="Enter custom amount">
+                </div>
+                <div class="form-group">
+                    <label for="donorName">Full Name</label>
+                    <input type="text" id="donorName" required>
+                </div>
+                <div class="form-group">
+                    <label for="donorEmail">Email</label>
+                    <input type="email" id="donorEmail" required>
+                </div>
+                <div class="form-group">
+                    <label for="donorCountry">Country</label>
+                    <select id="donorCountry" required>
+                        <option value="">Select Country</option>
+                        <option value="Kenya">Kenya</option>
+                        <option value="USA">United States</option>
+                        <option value="UK">United Kingdom</option>
+                        <option value="Canada">Canada</option>
+                        <option value="Australia">Australia</option>
+                        <option value="Germany">Germany</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="message">Message (Optional)</label>
+                    <textarea id="message" rows="3" placeholder="Share why you're supporting KEF students..."></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Donate Now</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Story Sharing Modal -->
+    <div id="storyModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('storyModal')">&times;</span>
+            <h2 style="margin-bottom: 2rem; text-align: center;">Share Your KEF Story</h2>
+            <form id="storyForm">
+                <div class="form-group">
+                    <label for="authorName">Your Name</label>
+                    <input type="text" id="authorName" required>
+                </div>
+                <div class="form-group">
+                    <label for="yearRange">Years as KEF Scholar</label>
+                    <input type="text" id="yearRange" placeholder="e.g., 2018-2021" required>
+                </div>
+                <div class="form-group">
+                    <label for="currentStatus">Current Status</label>
+                    <input type="text" id="currentStatus" placeholder="e.g., University student, Working professional" required>
+                </div>
+                <div class="form-group">
+                    <label for="storyText">Your Story</label>
+                    <textarea id="storyText" rows="6" placeholder="Share how KEF impacted your life and what you're doing now..." required></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="contactEmail">Email (for verification)</label>
+                    <input type="email" id="contactEmail" required>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Share Story</button>
+            </form>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 Kenya Education Fund. Transforming lives through education, one student at a time.</p>
+            <p>Contact us: info@kenyaeducationfund.org | +254 700 123 456</p>
+        </div>
+    </footer>
+
+    <script>
+        // Global variables
+        let selectedAmount = 0;
+        let stories = [
+            {
+                author: "Sarah Wanjiku",
+                year: "KEF Scholar 2018-2021 • Now studying Medicine at University of Nairobi",
+                text: "KEF didn't just pay for my education - they believed in me when I couldn't believe in myself. The self-awareness workshops taught me leadership skills that I use every day. Today, I'm studying medicine and dream of returning to serve my community as a doctor."
+            },
+            {
+                author: "David Kiprop",
+                year: "KEF Scholar 2017-2020 • Software Engineer at Safaricom",
+                text: "Coming from a single-parent household, I never thought university was possible. KEF's scholarship program not only covered my secondary education but their career guidance helped me discover my passion for technology. I'm now giving back by mentoring current KEF students."
+            }
+        ];
+
+        // Modal functions
+        function openModal(modalId) {
+            document.getElementById(modalId).style.display = 'block';
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+        }
+
+        // Smooth scrolling function
+        function scrollToSection(sectionId) {
+            document.getElementById(sectionId).scrollIntoView({
+                behavior: 'smooth',
+                block: 'start'
+            });
+        }
+
+        // Amount selection functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const amountButtons = document.querySelectorAll('.amount-btn');
+            const customAmountInput = document.getElementById('customAmount');
+
+            amountButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    // Remove active class from all buttons
+                    amountButtons.forEach(btn => btn.classList.remove('active'));
+                    
+                    // Add active class to clicked button
+                    this.classList.add('active');
+                    
+                    const amount = this.dataset.amount;
+                    if (amount === 'other') {
+                        customAmountInput.focus();
+                        selectedAmount = 0;
+                    } else {
+                        selectedAmount = parseInt(amount);
+                        customAmountInput.value = '';
+                    }
+                });
+            });
+
+            customAmountInput.addEventListener('input', function() {
+                amountButtons.forEach(btn => btn.classList.remove('active'));
+                selectedAmount = parseFloat(this.value) || 0;
+            });
+        });
+
+        // Form submissions
+        document.getElementById('donationForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const amount = selectedAmount || parseFloat(document.getElementById('customAmount').value);
+            const name = document.getElementById('donorName').value;
+            const email = document.getElementById('donorEmail').value;
+            
+            if (!amount || amount <= 0) {
+                alert('Please select or enter a valid donation amount.');
+                return;
+            }
+            
+            // Simulate donation processing
+            alert(`Thank you ${name}! Your donation of $${amount} will make a real difference in a student's life. You will receive a confirmation email shortly at ${email}.`);
+            
+            // Reset form and close modal
+            this.reset();
+            selectedAmount = 0;
+            document.querySelectorAll('.amount-btn').forEach(btn => btn.classList.remove('active'));
+            closeModal('donateModal');
+        });
+
+        document.getElementById('storyForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const newStory = {
+                author: document.getElementById('authorName').value,
+                year: `KEF Scholar ${document.getElementById('yearRange').value} • ${document.getElementById('currentStatus').value}`,
+                text: document.getElementById('storyText').value
+            };
+            
+            // Add story to the beginning of the stories array
+            stories.unshift(newStory);
+            
+            // Re-render stories
+            renderStories();
+            
+            alert('Thank you for sharing your story! It will be reviewed and published soon to inspire other students.');
+            
+            // Reset form and close modal
+            this.reset();
+            closeModal('storyModal');
+        });
+
+        // Function to render stories
+        function renderStories() {
+            const container = document.getElementById('storiesContainer');
+            container.innerHTML = '';
+            
+            stories.forEach(story => {
+                const storyElement = document.createElement('div');
+                storyElement.className = 'story-card';
+                storyElement.innerHTML = `
+                    <div class="story-author">${story.author}</div>
+                    <div class="story-year">${story.year}</div>
+                    <p>${story.text}</p>
+                `;
+                container.appendChild(storyElement);
+            });
+        }
+
+        // Close modals when clicking outside
+        window.addEventListener('click', function(event) {
+            if (event.target.classList.contains('modal')) {
+                event.target.style.display = 'none';
+            }
+        });
+
+        // Animate statistics on scroll
+        function animateStats() {
+            const stats = document.querySelectorAll('.stat-number');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const target = entry.target;
+                        const finalNumber = target.textContent;
+                        let currentNumber = 0;
+                        const increment = Math.ceil(parseInt(finalNumber) / 50);
+                        
+                        const timer = setInterval(() => {
+                            currentNumber += increment;
+                            if (currentNumber >= parseInt(finalNumber)) {
+                                currentNumber = parseInt(finalNumber);
+                                clearInterval(timer);
+                            }
+                            target.textContent = currentNumber + (finalNumber.includes('%') ? '%' : '+');
+                        }, 30);
+                        
+                        observer.unobserve(target);
+                    }
+                });
+            });
+            
+            stats.forEach(stat => observer.observe(stat));
+        }
+
+        // Initialize animations
+        document.addEventListener('DOMContentLoaded', animateStats);
+
+        // Add some interactivity to program cards
+        document.addEventListener('DOMContentLoaded', function() {
+            const programCards = document.querySelectorAll('.program-card');
+            programCards.forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-15px) scale(1.02)';
+                });
+                
+                card.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0) scale(1)';
+                });
+            });
+        });
+    </script>
+</body>
+</html>
